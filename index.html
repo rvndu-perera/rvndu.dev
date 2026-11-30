@@ -1580,17 +1580,23 @@
       will-change: filter, transform;
     }
 
-    .design-item.touched img,
-    .design-item:focus-visible img {
-      filter: grayscale(0%);
-      transform: scale(1.035);
-    }
-
     @media (hover: hover) {
       .design-item:hover img {
         filter: grayscale(0%);
         transform: scale(1.035);
       }
+    }
+
+    @media (hover: hover) {
+      .design-item:active img {
+        filter: grayscale(100%);
+        transform: scale(1);
+      }
+    }
+
+    .design-item.is-touching img {
+      filter: grayscale(0%);
+      transform: scale(1.035);
     }
 
     /* Labels stay in markup for a11y, but never cover the colour */
@@ -1943,10 +1949,6 @@
     }
 
     @media (max-width: 480px) {
-      .dotted-bg {
-        display: none; /* hide on very small screens for clarity */
-      }
-
       /* Reset services grid to single column stack */
       .services-grid {
         display: flex;
@@ -2900,13 +2902,11 @@
       }
     });
 
-    // Touch support for designs gallery (mobile color-reveal on tap)
     document.querySelectorAll('.design-item').forEach(item => {
-      if (window.matchMedia('(hover: none)').matches) {
-        item.addEventListener('click', () => {
-          item.classList.toggle('touched');
-        });
-      }
+      const clearTouchState = () => item.classList.remove('is-touching');
+      item.addEventListener('touchstart', () => item.classList.add('is-touching'), { passive: true });
+      item.addEventListener('touchend', clearTouchState, { passive: true });
+      item.addEventListener('touchcancel', clearTouchState, { passive: true });
     });
 
     // updating year - footer section
