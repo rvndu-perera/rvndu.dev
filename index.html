@@ -318,6 +318,11 @@
       font-size: 1.5rem;
       padding: 0.5rem;
       margin-right: 1rem;
+      transition: color 0.2s ease;
+    }
+
+    .hamburger:hover {
+      color: var(--accent-primary);
     }
 
     .mobile-nav-overlay {
@@ -380,11 +385,11 @@
       font-size: 1.5rem;
       cursor: pointer;
       padding: 0.5rem;
-      transition: transform 0.3s ease;
+      transition: color 0.2s ease;
     }
 
     .mobile-nav-close:hover {
-      transform: rotate(90deg);
+      color: var(--accent-primary);
     }
 
     .mobile-nav-links {
@@ -544,10 +549,10 @@
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0;
+      gap: 0.5rem;
       min-width: 220px;
       /* Fixed minimum width for consistency */
       width: 220px;
@@ -560,27 +565,37 @@
       cursor: pointer;
     }
 
+    .btn-content {
+      position: relative;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-content > span {
+      display: inline-block;
+    }
+
+    .btn:hover .btn-content {
+      transform: translateX(-6px);
+    }
+
     .btn .btn-arrow {
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 8px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      max-width: 0;
+      width: 20px;
       opacity: 0;
-      transform: translateX(-8px);
-      margin-left: 0;
       overflow: hidden;
       font-size: 0.95rem;
-      transition: max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                  opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                  margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateY(-50%);
+      transition: opacity 0.2s ease;
     }
 
     .btn:hover .btn-arrow {
-      max-width: 20px;
       opacity: 1;
-      transform: translateX(0);
-      margin-left: 0.6rem;
     }
 
     .btn-primary {
@@ -591,7 +606,6 @@
     }
 
     .btn-primary:hover {
-      transform: translateY(-3px);
       background: var(--accent-solid-hover);
       color: #ffffff;
       box-shadow: var(--shadow-xl);
@@ -607,7 +621,6 @@
     .btn-secondary:hover {
       background: var(--accent-solid);
       color: #ffffff;
-      transform: translateY(-3px);
       box-shadow: var(--shadow-xl);
     }
 
@@ -915,6 +928,12 @@
       font-size: 0.82rem;
     }
 
+    @media (min-width: 769px) {
+      .about-card-actions .btn {
+        flex: 1;
+      }
+    }
+
     .about-name-card {
       grid-column: span 2;
       min-height: 220px;
@@ -1098,16 +1117,13 @@
     /* Research Paper button - border-only hover instead of filled state */
     #researchPaper {
       box-shadow: inset 0 0 0 0px var(--accent-primary), var(--shadow-sm);
-      transition: box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  color 0.35s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
     #researchPaper:hover {
       background: var(--bg-card);
       color: var(--accent-primary);
       box-shadow: inset 0 0 0 2px var(--accent-primary), var(--shadow-md);
-      transform: translateY(-3px);
     }
 
     [data-theme="dark"] #researchPaper:hover {
@@ -1118,16 +1134,13 @@
     /* Hero About Me button — same border-only hover as Research Paper */
     #heroAboutBtn {
       box-shadow: inset 0 0 0 0px var(--accent-primary), var(--shadow-sm);
-      transition: box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  color 0.35s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
     #heroAboutBtn:hover {
       background: var(--bg-card);
       color: var(--accent-primary);
       box-shadow: inset 0 0 0 2px var(--accent-primary), var(--shadow-md);
-      transform: translateY(-3px);
     }
 
     [data-theme="dark"] #heroAboutBtn:hover {
@@ -1333,7 +1346,7 @@
       border-radius: 50%;
       background: transparent;
       font-size: 1rem;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .portfolio-link span {
@@ -1353,8 +1366,7 @@
     .portfolio-link:hover {
       background: var(--accent-solid);
       color: #ffffff;
-      border-color: transparent;
-      transform: translate(2px, -2px);
+      border-color: var(--accent-solid);
     }
 
     .portfolio-link.is-unavailable {
@@ -1437,13 +1449,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .project-gallery-button:hover,
     .project-gallery-close:hover {
-      transform: scale(1.06);
       background: rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .project-gallery-nav {
@@ -1471,11 +1483,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .project-gallery-nav button:hover {
-      transform: scale(1.08);
       background: rgba(0, 0, 0, 0.65);
     }
 
@@ -1672,13 +1683,13 @@
       box-shadow: var(--shadow-sm);
       font-size: 1.15rem;
       text-decoration: none;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
       position: relative;
     }
 
     .social-link i {
       color: var(--text-secondary);
-      transition: color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: color 0.2s ease;
       display: inline-block;
     }
 
@@ -1689,7 +1700,6 @@
 
     .social-link:hover i {
       color: #ffffff !important;
-      transform: scale(1.15);
     }
 
     .footer-bottom {
@@ -1981,6 +1991,24 @@
         font-size: 1rem; /* improve readability on small screens */
       }
 
+      .about-card-actions {
+        flex-direction: column;
+        flex-wrap: nowrap;
+      }
+
+      .about-card-actions .btn {
+        width: 100%;
+        flex: none;
+      }
+
+      #downloadCv {
+        order: 1;
+      }
+
+      #researchPaper {
+        order: 2;
+      }
+
       /* Hero text — small phones */
       .hero-kicker {
         font-size: 0.65rem;
@@ -2096,12 +2124,16 @@
         </p>
         <div class="cta-buttons">
           <a href="#about" class="btn btn-secondary" id="heroAboutBtn">
-            <span>About Me</span>
-            <i class="fas fa-arrow-right btn-arrow"></i>
+            <span class="btn-content">
+              <span>About Me</span>
+              <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+            </span>
           </a>
           <a href="#portfolio" class="btn btn-primary">
-            <span>My Work</span>
-            <i class="fas fa-arrow-right btn-arrow"></i>
+            <span class="btn-content">
+              <span>My Work</span>
+              <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+            </span>
           </a>
         </div>
       </div>
@@ -2164,12 +2196,16 @@
 
           <div class="about-card-actions">
           <a class="btn btn-secondary" href="https://ravindusperera.github.io/Shilpa/" id="researchPaper" target="_blank">
-            <span>Research Info</span>
-            <i class="fas fa-arrow-right btn-arrow"></i>
+            <span class="btn-content">
+              <span>Research Info</span>
+              <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+            </span>
           </a>
           <button class="btn btn-primary" id="downloadCv">
-            <span>Download My CV</span>
-            <i class="fas fa-arrow-right btn-arrow"></i>
+            <span class="btn-content">
+              <span>Download My CV</span>
+              <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+            </span>
           </button>
           </div>
         </div>
