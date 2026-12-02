@@ -983,9 +983,6 @@
     }
 
     .tech-stack-marquee {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
       overflow: hidden;
     }
 
@@ -1001,11 +998,6 @@
       animation: tech-stack-scroll-left 32s linear infinite;
     }
 
-    .tech-stack-row:nth-child(2) .tech-stack-track {
-      animation-name: tech-stack-scroll-right;
-      animation-duration: 36s;
-    }
-
     .tech-stack-marquee:hover .tech-stack-track {
       animation-play-state: paused;
     }
@@ -1014,17 +1006,17 @@
       display: flex;
       flex: 0 0 auto;
       width: max-content;
-      gap: 0.85rem;
-      padding-right: 0.85rem;
+      gap: 1.25rem;
+      padding-right: 1.25rem;
     }
 
     .tech-stack-tile {
       display: flex;
       flex: 0 0 auto;
-      min-width: 172px;
-      min-height: 76px;
+      min-width: 190px;
+      min-height: 88px;
       align-items: center;
-      gap: 1rem;
+      gap: 1.1rem;
       /* padding: 0.85rem 1rem;
       border-radius: 12px;
       background: var(--bg-card); */
@@ -1033,9 +1025,9 @@
     }
 
     .tech-stack-tile img {
-      flex: 0 0 34px;
-      width: 34px;
-      height: 34px;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       display: block;
       user-select: none;
@@ -1048,7 +1040,7 @@
     }
 
     .tech-stack-tile span {
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 600;
       line-height: 1.3;
     }
@@ -1059,17 +1051,7 @@
       }
 
       to {
-        transform: translateX(-33.333333%);
-      }
-    }
-
-    @keyframes tech-stack-scroll-right {
-      from {
-        transform: translateX(-33.333333%);
-      }
-
-      to {
-        transform: translateX(0);
+        transform: translateX(-50%);
       }
     }
 
@@ -1086,18 +1068,26 @@
 
       .tech-stack-track {
         animation: none;
-        flex-direction: column;
         width: auto;
       }
 
       .tech-stack-group {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         width: auto;
         padding-right: 0;
       }
 
       .tech-stack-group[aria-hidden="true"] {
         display: none;
+      }
+
+      .tech-stack-tile {
+        min-width: 0;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.4rem;
+        text-align: center;
       }
     }
 
@@ -1931,11 +1921,34 @@
         padding: 4rem 0;
       }
 
+      .tech-stack-marquee {
+        overflow: hidden;
+      }
+
+      .tech-stack-track {
+        flex-direction: column;
+        gap: 0.5rem;
+        animation: none;
+        width: 100%;
+      }
+
+      .tech-stack-group {
+        width: max-content;
+        gap: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      .tech-stack-group[aria-hidden="true"] {
+        display: none;
+      }
+
       .tech-stack-tile {
-        min-width: 154px;
+        min-width: clamp(128px, 22vw, 170px);
         min-height: 68px;
+        flex-direction: row;
+        justify-content: center;
         gap: 0.6rem;
-        padding: 0.7rem;
+        text-align: left;
       }
 
       .tech-stack-tile img {
@@ -1946,6 +1959,7 @@
 
       .tech-stack-tile span {
         font-size: 0.75rem;
+        white-space: nowrap;
       }
 
       .footer-bottom p {
@@ -1955,6 +1969,38 @@
       .scroll-top-mask {
         height: 8rem;
         /* Increased mask height for mobile */
+      }
+    }
+
+    @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+      .tech-stack-marquee,
+      .tech-stack-row {
+        overflow: visible;
+      }
+
+      .tech-stack-row {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      .tech-stack-group {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        width: 100%;
+        gap: 0.5rem;
+        padding-right: 0;
+        transform: none;
+      }
+
+      .tech-stack-tile {
+        min-width: 0;
+        flex-direction: column;
+        gap: 0.4rem;
+        text-align: center;
+      }
+
+      .tech-stack-tile span {
+        font-size: clamp(0.62rem, 2.1vw, 0.75rem);
       }
     }
 
@@ -2225,31 +2271,13 @@
       <div class="tech-stack-marquee animate-on-scroll" role="region" aria-label="Technologies and creative tools">
         <div class="tech-stack-row">
           <div class="tech-stack-track">
-            <div class="tech-stack-group" role="list" aria-label="Development tools">
+            <div class="tech-stack-group" role="list" aria-label="Development, creative, and AI tools">
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/react-js-icon.png" alt="" loading="lazy"><span>React</span></div>
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/javascript-programming-language-icon.png" alt="" loading="lazy"><span>JavaScript</span></div>
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/expo-dev-icon.png" alt="" loading="lazy"><span>Expo</span></div>
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/figma-icon.png" alt="" loading="lazy"><span>Figma</span></div>
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/affinity-studio-icon.png" alt="" loading="lazy"><span>Affinity</span></div>
             </div>
-            <div class="tech-stack-group" aria-hidden="true">
-              <div class="tech-stack-tile"><img src="images/stack/react-js-icon.png" alt=""><span>React</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/javascript-programming-language-icon.png" alt=""><span>JavaScript</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/expo-dev-icon.png" alt=""><span>Expo</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/figma-icon.png" alt=""><span>Figma</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/affinity-studio-icon.png" alt=""><span>Affinity</span></div>
-            </div>
-            <div class="tech-stack-group" aria-hidden="true">
-              <div class="tech-stack-tile"><img src="images/stack/react-js-icon.png" alt=""><span>React</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/javascript-programming-language-icon.png" alt=""><span>JavaScript</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/expo-dev-icon.png" alt=""><span>Expo</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/figma-icon.png" alt=""><span>Figma</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/affinity-studio-icon.png" alt=""><span>Affinity</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="tech-stack-row">
-          <div class="tech-stack-track">
             <div class="tech-stack-group" role="list" aria-label="Creative and AI tools">
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/canva-icon.png" alt="" loading="lazy"><span>Canva</span></div>
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/claude-code-icon.png" alt="" loading="lazy"><span>Claude</span></div>
@@ -2257,10 +2285,11 @@
               <div class="tech-stack-tile" role="listitem"><img src="images/stack/google-gemini-icon.png" alt="" loading="lazy"><span>Gemini</span></div>
             </div>
             <div class="tech-stack-group" aria-hidden="true">
-              <div class="tech-stack-tile"><img src="images/stack/canva-icon.png" alt=""><span>Canva</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/claude-code-icon.png" alt=""><span>Claude</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/google-antigravity-icon.png" alt=""><span>Antigravity</span></div>
-              <div class="tech-stack-tile"><img src="images/stack/google-gemini-icon.png" alt=""><span>Gemini</span></div>
+              <div class="tech-stack-tile"><img src="images/stack/react-js-icon.png" alt=""><span>React</span></div>
+              <div class="tech-stack-tile"><img src="images/stack/javascript-programming-language-icon.png" alt=""><span>JavaScript</span></div>
+              <div class="tech-stack-tile"><img src="images/stack/expo-dev-icon.png" alt=""><span>Expo</span></div>
+              <div class="tech-stack-tile"><img src="images/stack/figma-icon.png" alt=""><span>Figma</span></div>
+              <div class="tech-stack-tile"><img src="images/stack/affinity-studio-icon.png" alt=""><span>Affinity</span></div>
             </div>
             <div class="tech-stack-group" aria-hidden="true">
               <div class="tech-stack-tile"><img src="images/stack/canva-icon.png" alt=""><span>Canva</span></div>
@@ -2777,6 +2806,92 @@
         }
       });
     });
+
+    const techStackGroups = Array.from(document.querySelectorAll('.tech-stack-group[role="list"]'));
+    const techStackItems = new Map(techStackGroups.map(group => [group, Array.from(group.children)]));
+    const techStackMobile = window.matchMedia('(max-width: 768px)');
+    const techStackReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let mobileTechTickerStates = [];
+    let mobileTechTickerFrame = 0;
+    let mobileTechTickerLastTime = 0;
+
+    function animateMobileTechTicker(timestamp) {
+      if (!mobileTechTickerLastTime) mobileTechTickerLastTime = timestamp;
+      const elapsed = Math.min((timestamp - mobileTechTickerLastTime) / 1000, 0.05);
+      mobileTechTickerLastTime = timestamp;
+
+      if (document.visibilityState !== 'hidden') {
+        mobileTechTickerStates.forEach(state => {
+          state.offset += state.direction * state.speed * elapsed;
+
+          if (state.direction < 0) {
+            while (state.offset + state.itemWidths.get(state.items[0]) <= 0) {
+              const firstItem = state.items.shift();
+              state.group.appendChild(firstItem);
+              state.items.push(firstItem);
+              state.offset += state.itemWidths.get(firstItem) + state.gap;
+            }
+          } else {
+            while (state.offset + state.totalWidth - state.paddingRight - state.itemWidths.get(state.items[state.items.length - 1]) >= state.viewportWidth) {
+              const lastItem = state.items.pop();
+              state.group.prepend(lastItem);
+              state.items.unshift(lastItem);
+              state.offset -= state.itemWidths.get(lastItem) + state.gap;
+            }
+          }
+
+          state.group.style.transform = `translate3d(${state.offset}px, 0, 0)`;
+        });
+      } else {
+        mobileTechTickerLastTime = timestamp;
+      }
+
+      mobileTechTickerFrame = requestAnimationFrame(animateMobileTechTicker);
+    }
+
+    function configureMobileTechTicker() {
+      cancelAnimationFrame(mobileTechTickerFrame);
+      mobileTechTickerStates = [];
+      mobileTechTickerLastTime = 0;
+
+      techStackGroups.forEach(group => {
+        group.replaceChildren(...techStackItems.get(group));
+        group.style.removeProperty('transform');
+      });
+
+      if (!techStackMobile.matches || techStackReducedMotion.matches) return;
+
+      mobileTechTickerStates = techStackGroups.map((group, index) => {
+        const items = Array.from(group.children);
+        const styles = getComputedStyle(group);
+        const viewportWidth = group.parentElement.clientWidth;
+        const totalWidth = group.scrollWidth;
+        const paddingRight = parseFloat(styles.paddingRight) || 0;
+
+        return {
+          group,
+          items,
+          itemWidths: new Map(items.map(item => [item, item.getBoundingClientRect().width])),
+          gap: parseFloat(styles.columnGap) || 0,
+          viewportWidth,
+          totalWidth,
+          paddingRight,
+          direction: index === 0 ? -1 : 1,
+          speed: 28,
+          offset: index === 0 ? 0 : viewportWidth - totalWidth
+        };
+      });
+
+      mobileTechTickerStates.forEach(state => {
+        state.group.style.transform = `translate3d(${state.offset}px, 0, 0)`;
+      });
+      mobileTechTickerFrame = requestAnimationFrame(animateMobileTechTicker);
+    }
+
+    configureMobileTechTicker();
+    window.addEventListener('resize', configureMobileTechTicker);
+    techStackMobile.addEventListener('change', configureMobileTechTicker);
+    techStackReducedMotion.addEventListener('change', configureMobileTechTicker);
 
     document.getElementById('portfolio').after(document.getElementById('designs'));
 
