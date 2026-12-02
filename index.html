@@ -196,10 +196,6 @@
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .logo:hover {
-      transform: scale(1.04);
-    }
-
     .logo-text {
       font-size: 1.45rem;
       font-weight: 800;
@@ -1727,10 +1723,6 @@
         transform: translateX(-50%);
       }
 
-      .header-content .logo:hover {
-        transform: translateX(-50%) scale(1.04);
-      }
-
       .theme-toggle {
         transform: scale(0.85);
         transform-origin: right center;
@@ -2079,8 +2071,8 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      :hover,
-      :active {
+      :hover:not(header):not(.mobile-nav):not(.theme-toggle-slider):not(.logo),
+      :active:not(header):not(.mobile-nav):not(.theme-toggle-slider):not(.logo) {
         transform: none !important;
       }
 
